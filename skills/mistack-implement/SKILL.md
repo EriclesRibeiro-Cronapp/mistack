@@ -1,6 +1,6 @@
 ---
 name: Implement
-description: Execute an explicitly approved implementation plan from .mistack/plans/. Verify the plan, Packet, target branch, and workspace; preserve local changes with an explicitly authorized stash when needed; implement only approved scope; run authorized local checks; and write an execution report. Never expand scope, stage, commit, push, deploy, or modify external systems without separate explicit authorization. Not for investigating, planning, explaining, or teaching.
+description: 'Execute an explicitly approved implementation plan from .mistack/plans/. Verify the plan, Packet, target branch, and workspace; preserve local changes with an explicitly authorized stash when needed; implement only approved scope; run authorized local checks; and write an execution report. Never expand scope, stage, commit, push, deploy, or modify external systems without separate explicit authorization. Not for investigating, planning, explaining, or teaching.'
 ---
 
 # Implement
