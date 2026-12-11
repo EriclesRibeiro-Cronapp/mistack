@@ -1,0 +1,26 @@
+# Local runtime and investigation artifacts
+.mistack/
+
+# Obsidian vault state
+.obsidian/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+.venv/
