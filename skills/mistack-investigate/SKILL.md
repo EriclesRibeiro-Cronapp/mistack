@@ -5,7 +5,7 @@ description: 'Investigate a problem, flow, feature, or dependency vulnerability 
 
 # Investigate
 
-Produce a decision-ready Investigation Packet for a future planning step. Orchestrate `mistack-how` and `mistack-why`; load `mistack-teach-me` only in `standard`/`deep` for the executive summary. Do not reimplement them.
+Produce a decision-ready Investigation Packet for a future planning step. Orchestrate `mistack-how` and `mistack-why`; load `mistack-teach-me` only in `standard`/`deep` for the executive summary. Use the harness skill loader when available; otherwise read the relative `SKILL.md`. Do not reimplement them.
 
 ## Inputs
 
@@ -28,15 +28,15 @@ Produce a decision-ready Investigation Packet for a future planning step. Orches
 3. Record `target_branch`, its commit, and the working-tree state. If the working tree is on another branch or has uncommitted changes, do not modify it; use `git show` or `git archive` for the target branch and record the difference. Store the target branch in Packet frontmatter.
 4. If the subject is a dependency vulnerability, obtain the scanner report (OWASP/Snyk) and treat it as the authoritative list of CRITICAL/HIGH. Use NVD/OSV/CVE databases only for pre-analysis and fixed-version mapping; record false positives.
 5. Choose the mode and compute the global budget.
-6. Load `mistack-how` by ID with the skill tool. After loading, restate the subject, scope, mode, budget, and prior context in the conversation. Follow its procedure. Do not reimplement it.
-7. Load `mistack-why` by ID with the `how` fragment as context. Restate the inputs before applying it. Follow its procedure. Do not reimplement it.
+6. Load `mistack-how` with the harness skill loader when available. If the loader is unavailable, cannot resolve that ID, or returns a pointer, read `../mistack-how/SKILL.md` relative to this skill and follow it. After loading, restate the subject, scope, mode, budget, and prior context in the conversation. Follow its procedure. Do not reimplement it.
+7. Load `mistack-why` the same way with the `how` fragment as context. Restate the inputs before applying it. Follow its procedure. Do not reimplement it.
 8. Synthesize the Packet: fill sections 1-9, including the evidence section 7; cross-check claims; record conflicts and gaps. Compress the sub-skill fragments to the Packet cap; do not concatenate them. Do not add plan steps.
-9. Build the executive summary using the exact Packet fields: **Problema**, **Achado principal**, **Risco dominante**, **Decisões pendentes**, and **Prontidão**. In `standard`/`deep`, load `mistack-teach-me` in `summary` mode and map its content into those fields; in `quick`, write them directly. Preserve confidence tags and anchors; do not add unverified claims.
+9. Build the executive summary using the exact Packet fields: **Problema**, **Achado principal**, **Risco dominante**, **Decisões pendentes**, and **Prontidão**. In `standard`/`deep`, load `mistack-teach-me` in `summary` mode (same loader fallback: read `../mistack-teach-me/SKILL.md`) and map its content into those fields; in `quick`, write them directly. Preserve confidence tags and anchors; do not add unverified claims.
 10. Compute the readiness verdict. If a blocker exists, ask one consolidated question.
 11. Write `.mistack/investigations/<slug>.md` using `references/packet-template.md`. Set `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` when applicable, and `scope`. `snapshot` belongs in `commit`, never in `status`.
 12. Return a short chat summary, the file path, and the verdict.
 
-If a sub-skill cannot be loaded, record the missing dependency and stop before inventing its output.
+If a sub-skill cannot be loaded by the harness, read its relative `SKILL.md`; if that file is missing, record the missing dependency and stop before inventing its output.
 
 ## Dependency vulnerability playbook
 
@@ -114,7 +114,7 @@ Non-blocking gaps go to "Pending decisions"; do not interrupt for them.
 
 ## Failure modes
 
-- Missing sub-skill: record the dependency and stop.
+- Missing sub-skill: try the relative `SKILL.md`; if it is absent, record the dependency and stop.
 - Fresh Packet exists: reuse it; do not re-run the sub-skills.
 - Scanner report unavailable: set `ready-with-decisions`, list the missing report, and do not infer CRITICAL/HIGH from CVE databases alone.
 - Working tree on another branch or dirty: use `git show`/archive; do not switch or modify.
@@ -133,5 +133,5 @@ Non-blocking gaps go to "Pending decisions"; do not interrupt for them.
 ## Boundaries
 
 - Do not implement or plan changes.
-- Do not duplicate `how`, `why`, or `teach-me`; load and follow them.
+- Do not duplicate `how`, `why`, or `teach-me`; load or read and follow them.
 - Do not hide uncertainty; the Packet must make risks and open decisions explicit.

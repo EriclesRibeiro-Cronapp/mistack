@@ -115,6 +115,9 @@ Spec consolidada em `design/packet-contract.md`. Os TBDs serão resolvidos na sp
 | 84 | 2026-12-11 | Legenda de flags incluída nos relatórios | `[F]`, `[I]`, `[H]`, `[?]` explicadas sem depender de outro arquivo | Aceita |
 | 85 | 2026-12-11 | `mistack-implement` criada e preflight testado | Trigger 11/11; sem plano aprovado, bloqueia sem editar; nenhum commit/staging/push | Aceita |
 | 86 | 2026-12-11 | Execução prefere stash + switch same-path com confirmação | Mantém scripts do workspace no caminho canônico; original fica no stash, execução fica no branch-alvo | Aceita |
+| 87 | 2026-12-11 | Fonte única `skills/` para OpenCode, Claude Code e Cursor | `.claude/skills` e `.cursor/rules` são ponteiros; nenhum conteúdo duplicado | Aceita |
+| 88 | 2026-12-11 | `mistack-investigate` funciona sem skill tool | Loader nativo quando resolve; senão, lê `../mistack-<id>/SKILL.md` | Aceita |
+| 89 | 2026-12-11 | Instalador `integrations/install.ps1` para adaptadores | `-SyncPointers`, `-Target claude/cursor/all`, `-DryRun`, `-Force`; junctions/symlinks no Claude e regras com caminho absoluto no Cursor | Aceita |
 
 ## Fase 2 — `how` (concluída)
 
@@ -183,3 +186,13 @@ Spec aprovada em `design/investigate-spec.md`. `SKILL.md` e template do Packet g
 - Preflight real sem plano aprovado: bloqueou conforme esperado; nenhuma edição/commit/staging/push.
 - Política atual: stash + switch same-path após confirmação por execução; stash permanece preservado, sem commit.
 - Pendência: execução completa com plano aprovado de teste; a política requer stash/switch autorizado.
+
+## Fase 13 — Adaptadores multi-ferramenta (implementados; validação local)
+
+- Fonte única mantida em `skills/`; OpenCode continua via `opencode.json` e config global.
+- `.claude/skills/<id>/SKILL.md`: ponteiros relativos para o canônico, com `name`/`description` sincronizados.
+- `.cursor/rules/<id>.mdc`: ponteiros relativos, `alwaysApply: false`, descrição sincronizada.
+- `integrations/install.ps1`: `-SyncPointers` regenera os ponteiros do repo; `-Target claude` cria junctions/symlinks em `~/.claude/skills`; `-Target cursor -ProjectPath` gera regras em outro projeto; `-DryRun` e `-Force`.
+- `mistack-investigate`: loader nativo quando disponível; se não resolver ou devolver ponteiro, lê os `SKILL.md` relativos.
+- Validação local: 6+6 ponteiros com YAML válido, descrições iguais ao canônico, links relativos resolvidos, UTF-8 sem BOM; instalação Claude testada em diretório temporário com idempotência; regra Cursor gerada em projeto temporário; OpenCode continua carregando o canônico.
+- Pendente: teste real no Claude Code/Cursor com os gatilhos (CLIs não disponíveis neste ambiente).

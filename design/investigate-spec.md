@@ -47,15 +47,24 @@ Status: aprovada e implementada; branch-alvo, legenda de evidências e resumo ex
 3. Registrar `target_branch`, commit dessa referência e estado do working tree. Se estiver em outra branch ou com alterações não commitadas, não modificar; usar `git show`/`git archive` da branch-alvo e registrar a diferença.
 4. Se for vulnerabilidade de dependência, obter o relatório do scanner (OWASP/Snyk) e tratá-lo como lista autoritativa de CRITICAL/HIGH. Usar NVD/OSV apenas para pré-análise e mapeamento de versão corrigida; registrar falsos positivos.
 5. Escolher o modo e calcular o orçamento global.
-6. Carregar `mistack-how` pelo ID. Depois de carregar, reafirmar assunto, escopo, modo, orçamento e contexto anterior na conversa. Seguir o procedimento dela; não reimplementar.
-7. Carregar `mistack-why` pelo ID, passando o fragmento da `how` como contexto. Reafirmar as entradas antes de aplicar. Não reimplementar.
+6. Carregar `mistack-how` pelo loader da ferramenta quando disponível. Se o loader não existir, não resolver o ID ou devolver um ponteiro, ler `../mistack-how/SKILL.md` relativo a esta skill e seguir. Depois de carregar, reafirmar assunto, escopo, modo, orçamento e contexto anterior na conversa. Seguir o procedimento dela; não reimplementar.
+7. Carregar `mistack-why` da mesma forma, passando o fragmento da `how` como contexto. Reafirmar as entradas antes de aplicar. Não reimplementar.
 8. Sintetizar: preencher as 9 seções do Packet, incluindo a seção 7 (Evidências); cruzar afirmações, identificar conflitos e lacunas; comprimir os fragmentos ao teto do Packet, sem concatenar. Não adicionar passos de plano.
-9. Criar o resumo com os campos exatos do Packet: Problema, Achado principal, Risco dominante, Decisões pendentes e Prontidão. Em `standard`/`deep`, carregar `mistack-teach-me` em `summary` e mapear a resposta nesses campos; em `quick`, escrevê-los diretamente. Preservar tags de confiança e âncoras; não adicionar afirmações.
+9. Criar o resumo com os campos exatos do Packet: Problema, Achado principal, Risco dominante, Decisões pendentes e Prontidão. Em `standard`/`deep`, carregar `mistack-teach-me` em `summary` (mesmo fallback: ler `../mistack-teach-me/SKILL.md`) e mapear a resposta nesses campos; em `quick`, escrevê-los diretamente. Preservar tags de confiança e âncoras; não adicionar afirmações.
 10. Calcular o veredito de prontidão. Se houver bloqueio, fazer uma única pergunta consolidada.
 11. Gravar `.mistack/investigations/<slug>.md` com frontmatter: `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` quando aplicável e `scope`. `snapshot` é um valor de `commit`, nunca de `status`.
 12. Devolver no chat um resumo curto, o caminho do arquivo e o veredito.
 
-Se uma sub-skill não puder ser carregada, registrar a dependência ausente e parar antes de inventar a saída dela.
+Se uma sub-skill não puder ser carregada pelo harness, ler o `SKILL.md` relativo; se o arquivo não existir, registrar a dependência ausente e parar antes de inventar a saída dela.
+
+## Fallback de carregamento
+
+- Usar o loader nativo quando disponível e quando ele retornar a skill canônica.
+- Se não houver loader, o ID não resolver ou o retorno for um ponteiro, ler o `SKILL.md` relativo:
+  - `../mistack-how/SKILL.md`
+  - `../mistack-why/SKILL.md`
+  - `../mistack-teach-me/SKILL.md`
+- Não parar só porque o loader não existe; só parar se o arquivo relativo também não existir.
 
 ## Playbook de vulnerabilidade de dependência
 

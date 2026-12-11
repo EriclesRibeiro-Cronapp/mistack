@@ -7,6 +7,8 @@
 # Editors and OS
 .vscode/
 .idea/
+# Claude Code local settings (the .claude/skills adapters are versioned)
+.claude/settings.local.json
 .DS_Store
 Thumbs.db
 desktop.ini
