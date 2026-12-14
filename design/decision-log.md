@@ -122,6 +122,7 @@ Spec consolidada em `design/packet-contract.md`. Os TBDs serão resolvidos na sp
 | 91 | 2026-12-14 | Packet fresco no `investigate` retorna sem regravar | Passo 2 vai ao passo 12; passo 11 grava só Packet novo ou atualizado; spec alinhada | Aceita |
 | 92 | 2026-12-14 | Gate `change_risk` do `plan` após a classificação | Packet `quick` + risco `high` para antes da aprovação e recomenda refresh | Aceita |
 | 93 | 2026-12-14 | Auditoria multi-ferramenta registrada e docs históricos alinhados | `design/multitool-audit.md`; correções P1/P2; backlog explícito | Aceita |
+| 94 | 2026-12-14 | README raiz adicionado | Instalação por ferramenta, catálogo, fluxo, estrutura, convenções e manutenção; texto conciso e sem linguagem promocional | Aceita |
 
 ## Fase 2 — `how` (concluída)
 
@@ -210,3 +211,8 @@ Spec aprovada em `design/investigate-spec.md`. `SKILL.md` e template do Packet g
 - Specs de `how`, `why`, `teach-me`, `investigate`, `plan` e `implement` sincronizadas; `packet-contract` sem TBD aberto; auditoria de 2026-12-11 marcada como histórica.
 - Relatório em `design/multitool-audit.md`.
 - Pendente: teste real de gatilhos no Claude Code/Cursor, execução completa da `implement`, dry-run do `teach-me summary` e symlinks Unix.
+
+## Fase 15 — README raiz (2026-12-14)
+
+- `README.md` criado com instalação por ferramenta, catálogo de skills, fluxo, estrutura, convenções e manutenção.
+- Backlog da auditoria atualizado: README raiz removido das pendências; Codex/Gemini, testes reais e symlinks Unix permanecem.

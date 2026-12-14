@@ -1,0 +1,104 @@
+# mistack
+
+Biblioteca de skills para investigar, planejar e executar mudanças em código com evidências rastreáveis. Funciona com OpenCode, Claude Code e Cursor a partir de uma única fonte: `skills/`.
+
+As instruções das skills são em inglês; os relatórios gerados usam português do Brasil por padrão.
+
+## Skills
+
+| Skill | Quando usar | Saída |
+|---|---|---|
+| [`mistack-how`](skills/mistack-how/SKILL.md) | Entender o comportamento atual de um fluxo, com âncoras `path:line`. | Relatório de fluxo |
+| [`mistack-why`](skills/mistack-why/SKILL.md) | Reconstruir racional, restrições e trade-offs de uma decisão. | Dossiê de decisão |
+| [`mistack-teach-me`](skills/mistack-teach-me/SKILL.md) | Explicação em camadas para quem conhece a linguagem mas não o código. | Aula ou resumo executivo |
+| [`mistack-investigate`](skills/mistack-investigate/SKILL.md) | Produzir contexto estruturado para planejar uma mudança. | `.mistack/investigations/<slug>.md` |
+| [`mistack-plan`](skills/mistack-plan/SKILL.md) | Transformar um Investigation Packet em plano de implementação. | `.mistack/plans/<slug>.md` |
+| [`mistack-implement`](skills/mistack-implement/SKILL.md) | Executar um plano aprovado, com gates de segurança. | `.mistack/implementations/<slug>.md` |
+
+O `mistack-investigate` aceita os modos `quick`, `standard` (padrão) e `deep`. O `mistack-plan` herda o modo do Packet; o `mistack-implement` herda o modo do plano.
+
+## Fluxo
+
+- Para perguntas isoladas, use `mistack-how`, `mistack-why` ou `mistack-teach-me`.
+- Para uma mudança, o fluxo completo é: `mistack-investigate` → Packet → `mistack-plan` → plano aprovado → `mistack-implement`.
+- `mistack-plan` exige um Packet existente e não reinvestiga.
+- `mistack-implement` exige plano com `status: approved`, preserva alterações locais com stash autorizado e não faz commit ou push por padrão.
+- Artefatos em `.mistack/` são locais e ignorados pelo Git.
+
+## Instalação
+
+Requisitos: Git para clonar o repositório e PowerShell 5.1+ no Windows ou PowerShell 7 em Linux/macOS para executar o instalador. As skills são arquivos Markdown e não têm dependências de runtime.
+
+Os exemplos usam Windows PowerShell 5.1 (`powershell`). Em PowerShell 7, Linux ou macOS, use `pwsh`. Execute os comandos a partir da raiz do repositório.
+
+### OpenCode
+
+O `opencode.json` já aponta para `./skills`. Abra este repositório no OpenCode para carregar as skills.
+
+Para uso global, aponte a chave `skills` da configuração global do OpenCode para o diretório `skills/` deste repositório.
+
+### Claude Code
+
+Neste repositório, os ponteiros em `.claude/skills/` são carregados ao abrir o projeto.
+
+Para instalar globalmente em `~/.claude/skills`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target claude -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target claude
+```
+
+No Windows o instalador cria junctions; em Linux/macOS, symlinks. Ele não remove diretórios reais existentes.
+
+### Cursor
+
+Neste repositório, as regras em `.cursor/rules/` são carregadas ao abrir o projeto.
+
+Para gerar regras em outro projeto:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target cursor -ProjectPath C:\caminho\do\projeto -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target cursor -ProjectPath C:\caminho\do\projeto
+```
+
+As regras geradas apontam para o caminho absoluto desta biblioteca. Use `-Force` para substituir arquivos existentes. O instalador recusa usar a raiz deste repositório como destino Cursor; para este repositório, use os ponteiros versionados.
+
+## Estrutura
+
+```text
+skills/              fonte canônica; edite somente aqui
+.claude/skills/      ponteiros relativos para Claude Code
+.cursor/rules/       ponteiros relativos para Cursor
+integrations/        instalador e instruções de integração
+design/              specs, contrato do Packet, decisões e auditorias
+opencode.json        descoberta do OpenCode
+```
+
+Os adaptadores não duplicam o conteúdo das skills. Eles contêm apenas os metadados exigidos por cada ferramenta (`name`/`description`) e um ponteiro para o `SKILL.md` canônico.
+
+## Convenções
+
+- Evidências usam `[F]` para fato verificado, `[I]` para inferência, `[H]` para hipótese e `[?]` para desconhecido.
+- Comentários são pistas, nunca fatos isolados. Documentação é evidência de intenção, não verdade absoluta.
+- O frontmatter canônico usa `name` igual ao ID do diretório e `description` entre aspas simples.
+- O idioma das instruções é inglês; a saída padrão dos relatórios é português do Brasil.
+
+## Manutenção
+
+Edite apenas `skills/`. Os arquivos em `.claude/skills/` e `.cursor/rules/` são gerados e não devem ser editados manualmente.
+
+Após alterar `name` ou `description` em uma skill, sincronize os ponteiros:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -SyncPointers -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -SyncPointers
+```
+
+O sincronizador lê o frontmatter canônico, preserva os caminhos relativos e grava UTF-8 sem BOM.
+
+## Documentação
+
+- [Integrações e instalador](integrations/README.md)
+- [Auditoria multi-ferramenta](design/multitool-audit.md)
+- [Contrato do Investigation Packet](design/packet-contract.md)
+- [Registro de decisões](design/decision-log.md)
