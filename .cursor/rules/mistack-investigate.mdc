@@ -3,7 +3,7 @@ description: 'Investigate a problem, flow, feature, or dependency vulnerability 
 alwaysApply: false
 ---
 
-# Investigate - adapter
+# mistack-investigate - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-investigate/SKILL.md; edit the canonical source -->
 

@@ -1,5 +1,5 @@
 ---
-name: Plan
+name: mistack-plan
 description: 'Turn an Investigation Packet into an implementation plan. Use only when a Packet exists and the user asks to plan a change. Read the Packet, do not re-investigate, and produce a plan with changes, risks, tests, acceptance, rollback, and sequence. Not for investigation (mistack-investigate), flow tracing (mistack-how), rationale (mistack-why), teaching (mistack-teach-me), or direct implementation.'
 ---
 
@@ -24,7 +24,6 @@ Turn an Investigation Packet into an implementation plan. The plan is the bridge
   - `ready`: proceed.
   - `ready-with-decisions`: carry the decisions as prerequisites; ask one consolidated question if a decision changes the plan direction.
   - `not-ready`: stop and recommend `mistack-investigate`.
-- If the Packet mode is `quick` and `change_risk` is `high`, recommend a `standard`/`deep` refresh before approval.
 - Keep `change_risk` (risk of implementing the change) separate from `finding_severity` (severity of the issue/vulnerability). A HIGH finding does not automatically mean high implementation risk, and medium implementation risk does not reduce finding severity.
 
 ## Mode and verification budget
@@ -44,7 +43,7 @@ The 10 sections are mandatory; `quick` compresses, it does not omit. Do not run 
 3. Choose the mode: inherit from the Packet or accept an explicit override.
 4. Extract the proposed changes from Packet sections 3, 4, 8, and 9. Each change must cite its Packet section/anchor.
 5. Verify at most the mode's anchor/search budget. If a critical fact is missing, record a pending decision or recommend refresh; do not re-investigate.
-6. Inherit Packet findings without changing their confidence tags or `finding_severity`; separately classify implementation `change_risk`, add implementation-specific risks, and define mitigations.
+6. Inherit Packet findings without changing their confidence tags or `finding_severity`; separately classify implementation `change_risk`, add implementation-specific risks, and define mitigations. If the Packet mode is `quick` and the classified `change_risk` is `high`, stop before approval and recommend a `standard`/`deep` refresh.
 7. Map change tests and the regression surface; use the Packet's verification signals when present.
 8. Define acceptance evidence and the independent gate (OWASP/PR/acceptance when applicable).
 9. Define rollback and the execution sequence with dependencies.
@@ -91,7 +90,7 @@ Before marking `ready`, verify:
 - `ready-with-decisions`: carry the decisions as prerequisites; one consolidated question if they change the direction.
 - Critical fact missing: pending decision or refresh; do not re-investigate.
 - Verification exceeds budget: stop and record the gap.
-- `change_risk: high` with `quick` Packet: recommend `standard`/`deep` refresh before approval.
+- `change_risk: high` with `quick` Packet: after classifying risk, stop before approval and recommend a `standard`/`deep` refresh.
 - User asks to implement: refuse; the plan ends at the approved plan.
 - Packet without frontmatter: stop and ask for a valid Packet.
 - Packet comments presented as facts: do not promote them; carry them as `[H]`/`[I]` unless the Packet includes independent corroboration.

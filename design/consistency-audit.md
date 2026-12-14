@@ -3,6 +3,8 @@
 Data: 2026-12-11
 Objetivo: fluxo enxuto, relatório de qualidade e comentários tratados como pista, nunca como documentação.
 
+> Documento histórico da auditoria de 2026-12-11, anterior à inclusão da `mistack-implement` e dos adaptadores multi-ferramenta. O estado atual está em `design/multitool-audit.md`.
+
 ## Veredito
 
 - Foram encontradas 3 inconsistências críticas, 5 médias e 8 menores.

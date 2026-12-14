@@ -3,7 +3,7 @@ description: 'Turn an Investigation Packet into an implementation plan. Use only
 alwaysApply: false
 ---
 
-# Plan - adapter
+# mistack-plan - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-plan/SKILL.md; edit the canonical source -->
 

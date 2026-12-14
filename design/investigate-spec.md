@@ -1,15 +1,16 @@
 # Spec — `mistack-investigate`
 
-Status: aprovada e implementada; branch-alvo, legenda de evidências e resumo executivo alinhados em 2026-12-11.
+Status: aprovada e implementada; branch-alvo, legenda de evidências, resumo executivo, fallback multi-ferramenta e retorno de Packet fresco alinhados em 2026-12-14.
 
 ## Identidade
 
 - ID: `mistack-investigate`
+- Frontmatter `name`: `mistack-investigate`
 - Nome de exibição: `Investigate`
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Investigate a problem, flow, feature, or dependency vulnerability to produce a decision-ready context packet for planning: current behavior, design rationale, risks, conflicts, and open decisions. Use when the user asks to investigate, understand a problem deeply, or prepare a low-risk change. Do not use for a single flow trace (`mistack-how`), rationale only (`mistack-why`), a simple explanation (`mistack-teach-me`), or the plan itself.
+> Investigate a problem, flow, feature, or dependency vulnerability to produce a decision-ready context packet for planning: current behavior, rationale, risks, conflicts, and open decisions. Use when the user asks to investigate or prepare a low-risk change. Not for a single flow trace (mistack-how), rationale only (mistack-why), a simple explanation (mistack-teach-me), or the plan itself.
 
 ## Quando usar
 
@@ -43,7 +44,7 @@ Status: aprovada e implementada; branch-alvo, legenda de evidências e resumo ex
 ## Procedimento
 
 1. Normalizar o assunto e o escopo. Classificar como fluxo, feature, bug, módulo ou vulnerabilidade de dependência.
-2. Verificar se já existe Packet: se estiver fresco, reutilizar e ir para o passo 10; se estiver `stale`, fazer refresh; se não existir, criar.
+2. Verificar se já existe Packet: se estiver fresco, reutilizar e ir para o passo 12; se estiver `stale`, fazer refresh; se não existir, criar.
 3. Registrar `target_branch`, commit dessa referência e estado do working tree. Se estiver em outra branch ou com alterações não commitadas, não modificar; usar `git show`/`git archive` da branch-alvo e registrar a diferença.
 4. Se for vulnerabilidade de dependência, obter o relatório do scanner (OWASP/Snyk) e tratá-lo como lista autoritativa de CRITICAL/HIGH. Usar NVD/OSV apenas para pré-análise e mapeamento de versão corrigida; registrar falsos positivos.
 5. Escolher o modo e calcular o orçamento global.
@@ -52,7 +53,7 @@ Status: aprovada e implementada; branch-alvo, legenda de evidências e resumo ex
 8. Sintetizar: preencher as 9 seções do Packet, incluindo a seção 7 (Evidências); cruzar afirmações, identificar conflitos e lacunas; comprimir os fragmentos ao teto do Packet, sem concatenar. Não adicionar passos de plano.
 9. Criar o resumo com os campos exatos do Packet: Problema, Achado principal, Risco dominante, Decisões pendentes e Prontidão. Em `standard`/`deep`, carregar `mistack-teach-me` em `summary` (mesmo fallback: ler `../mistack-teach-me/SKILL.md`) e mapear a resposta nesses campos; em `quick`, escrevê-los diretamente. Preservar tags de confiança e âncoras; não adicionar afirmações.
 10. Calcular o veredito de prontidão. Se houver bloqueio, fazer uma única pergunta consolidada.
-11. Gravar `.mistack/investigations/<slug>.md` com frontmatter: `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` quando aplicável e `scope`. `snapshot` é um valor de `commit`, nunca de `status`.
+11. Se o Packet for novo ou atualizado, gravar `.mistack/investigations/<slug>.md` com frontmatter: `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` quando aplicável e `scope`. `snapshot` é um valor de `commit`, nunca de `status`.
 12. Devolver no chat um resumo curto, o caminho do arquivo e o veredito.
 
 Se uma sub-skill não puder ser carregada pelo harness, ler o `SKILL.md` relativo; se o arquivo não existir, registrar a dependência ausente e parar antes de inventar a saída dela.
@@ -177,8 +178,8 @@ Lacunas não bloqueantes vão para "Decisões pendentes"; não interromper por e
 
 ## Falhas e fallback
 
-- Sub-skill indisponível: registrar a dependência ausente e parar; não simular a saída.
-- Packet fresco existente: reutilizar; não reexecutar as sub-skills.
+- Sub-skill indisponível: tentar ler o `SKILL.md` relativo; se o arquivo não existir, registrar a dependência ausente e parar; não simular a saída.
+- Packet fresco existente: reutilizar e retornar sem regravar; não reexecutar as sub-skills.
 - Relatório do scanner indisponível: marcar `ready-with-decisions`, listar o relatório ausente e não inferir CRITICAL/HIGH só por bases de CVE.
 - Working tree em outra branch ou sujo: usar `git show`/archive; não trocar de branch nem modificar.
 - Quick solicitado para mudança de alto risco: recomendar `standard`/`deep`; não subir de modo silenciosamente.

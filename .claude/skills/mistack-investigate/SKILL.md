@@ -1,9 +1,9 @@
 ---
-name: Investigate
+name: mistack-investigate
 description: 'Investigate a problem, flow, feature, or dependency vulnerability to produce a decision-ready context packet for planning: current behavior, rationale, risks, conflicts, and open decisions. Use when the user asks to investigate or prepare a low-risk change. Not for a single flow trace (mistack-how), rationale only (mistack-why), a simple explanation (mistack-teach-me), or the plan itself.'
 ---
 
-# Investigate - adapter
+# mistack-investigate - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-investigate/SKILL.md; edit the canonical source -->
 

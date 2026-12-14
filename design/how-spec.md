@@ -1,15 +1,16 @@
 # Spec — `mistack-how`
 
-Status: proposta para revisão. O `SKILL.md` só será gerado após aprovação.
+Status: aprovada e implementada; descrição e frontmatter `name` sincronizados em 2026-12-14.
 
 ## Identidade
 
 - ID: `mistack-how`
+- Frontmatter `name`: `mistack-how`
 - Nome de exibição: `How`
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Trace how a code path, feature, or flow works. Map entry points, call sequence, data and state changes, branches, side effects, and gaps with file:line evidence. Use when the user asks how something works, what happens when a path runs, or asks to trace a flow. Do not use for intent or history (`mistack-why`), simplified explanations (`mistack-teach-me`), or change planning (`mistack-investigate`).
+> Trace how a code path, feature, or flow works: entry points, call sequence, data and state changes, branches, side effects, and gaps with file:line evidence. Use for "how does X work?" or "trace this flow". Not for rationale (mistack-why), teaching (mistack-teach-me), or planning (mistack-investigate).
 
 ## Quando usar
 

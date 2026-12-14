@@ -3,7 +3,7 @@ description: 'Execute an explicitly approved implementation plan from .mistack/p
 alwaysApply: false
 ---
 
-# Implement - adapter
+# mistack-implement - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-implement/SKILL.md; edit the canonical source -->
 

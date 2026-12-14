@@ -1,6 +1,6 @@
 # Investigation Packet — Contrato
 
-Status: decisões fechadas. Os TBDs serão resolvidos na spec da `mistack-investigate`.
+Status: decisões fechadas. Os TBDs foram resolvidos na implementação da `mistack-investigate` e no template do Packet.
 
 ## Propósito
 
@@ -92,8 +92,8 @@ O Packet está pronto quando a `plan` consegue responder, sem reabrir o código:
 - quais riscos, conflitos e desconhecidos precisam de decisão;
 - quais evidências sustentam cada afirmação.
 
-## TBD
+## TBDs resolvidos
 
-- Formato exato do resumo executivo.
-- Regras de refresh incremental: quais mudanças invalidam quais seções.
-- Limite de linhas por seção versus limite total.
+- Formato do resumo executivo: definido em `skills/mistack-investigate/references/packet-template.md` (Problema, Achado principal, Risco dominante, Decisões pendentes, Prontidão).
+- Refresh incremental: definido na seção `Refresh` de `skills/mistack-investigate/SKILL.md`; mudanças que tocam o fluxo principal ou mais de 30% das âncoras recomendam reinvestigação completa.
+- Limites de linhas: o teto é por modo no orçamento da `mistack-investigate`; as seções 10 e 11 são opcionais em `deep`.

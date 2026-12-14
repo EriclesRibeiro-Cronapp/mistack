@@ -3,7 +3,7 @@ description: 'Trace how a code path, feature, or flow works: entry points, call 
 alwaysApply: false
 ---
 
-# How - adapter
+# mistack-how - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-how/SKILL.md; edit the canonical source -->
 

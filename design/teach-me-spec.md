@@ -1,15 +1,16 @@
 # Spec — `mistack-teach-me`
 
-Status: aprovada e implementada; comentários como pistas e contrato `summary` alinhado em 2026-12-11.
+Status: aprovada e implementada; comentários como pistas, contrato `summary` e descrição sincronizados em 2026-12-14.
 
 ## Identidade
 
 - ID: `mistack-teach-me`
+- Frontmatter `name`: `mistack-teach-me`
 - Nome de exibição: `Teach Me`
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Explain how a flow, module, or design works in a simplified, layered way for a developer who knows the language but is new to this codebase. Use when the user asks to be taught, wants a simple explanation, or asks for a mental model. Do not use for precise tracing (`mistack-how`), design rationale (`mistack-why`), or change planning (`mistack-investigate`).
+> Explain how a flow, module, or design works in a simplified, layered way for a developer who knows the language but is new to this codebase. Use when the user asks to be taught, wants a simple explanation, or asks for a mental model. Not for precise tracing (mistack-how), rationale (mistack-why), or planning (mistack-investigate).
 
 ## Quando usar
 

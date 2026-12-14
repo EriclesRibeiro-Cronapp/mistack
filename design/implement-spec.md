@@ -1,13 +1,17 @@
 # Spec — `mistack-implement`
 
-Status: aprovada e implementada; política atualizada para stash + switch same-path em 2026-12-11.
+Status: aprovada e implementada; política atualizada para stash + switch same-path em 2026-12-11; descrição e frontmatter `name` sincronizados em 2026-12-14.
 
 ## Identidade
 
 - ID: `mistack-implement`
-- Nome: `Implement`
+- Frontmatter `name`: `mistack-implement`
+- Nome de exibição: `Implement`
 - Idioma: instruções em inglês; saídas em PT-BR.
 - Gatilho: executar plano aprovado; não investiga, planeja, explica ou ensina.
+- Descrição (frontmatter):
+
+> Execute an explicitly approved implementation plan from .mistack/plans/. Verify the plan, Packet, target branch, and workspace; preserve local changes with an explicitly authorized stash when needed; implement only approved scope; run authorized local checks; and write an execution report. Never expand scope, stage, commit, push, deploy, or modify external systems without separate explicit authorization. Not for investigating, planning, explaining, or teaching.
 
 ## Propósito
 

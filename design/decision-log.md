@@ -118,6 +118,10 @@ Spec consolidada em `design/packet-contract.md`. Os TBDs serão resolvidos na sp
 | 87 | 2026-12-11 | Fonte única `skills/` para OpenCode, Claude Code e Cursor | `.claude/skills` e `.cursor/rules` são ponteiros; nenhum conteúdo duplicado | Aceita |
 | 88 | 2026-12-11 | `mistack-investigate` funciona sem skill tool | Loader nativo quando resolve; senão, lê `../mistack-<id>/SKILL.md` | Aceita |
 | 89 | 2026-12-11 | Instalador `integrations/install.ps1` para adaptadores | `-SyncPointers`, `-Target claude/cursor/all`, `-DryRun`, `-Force`; junctions/symlinks no Claude e regras com caminho absoluto no Cursor | Aceita |
+| 90 | 2026-12-14 | `name` das skills normalizado para o ID lowercase-hyphenated | `mistack-how`, `mistack-implement`, `mistack-investigate`, `mistack-plan`, `mistack-teach-me`, `mistack-why`; H1 mantém o nome de exibição; adaptadores sincronizados | Aceita |
+| 91 | 2026-12-14 | Packet fresco no `investigate` retorna sem regravar | Passo 2 vai ao passo 12; passo 11 grava só Packet novo ou atualizado; spec alinhada | Aceita |
+| 92 | 2026-12-14 | Gate `change_risk` do `plan` após a classificação | Packet `quick` + risco `high` para antes da aprovação e recomenda refresh | Aceita |
+| 93 | 2026-12-14 | Auditoria multi-ferramenta registrada e docs históricos alinhados | `design/multitool-audit.md`; correções P1/P2; backlog explícito | Aceita |
 
 ## Fase 2 — `how` (concluída)
 
@@ -196,3 +200,13 @@ Spec aprovada em `design/investigate-spec.md`. `SKILL.md` e template do Packet g
 - `mistack-investigate`: loader nativo quando disponível; se não resolver ou devolver ponteiro, lê os `SKILL.md` relativos.
 - Validação local: 6+6 ponteiros com YAML válido, descrições iguais ao canônico, links relativos resolvidos, UTF-8 sem BOM; instalação Claude testada em diretório temporário com idempotência; regra Cursor gerada em projeto temporário; OpenCode continua carregando o canônico.
 - Pendente: teste real no Claude Code/Cursor com os gatilhos (CLIs não disponíveis neste ambiente).
+
+## Fase 14 — Correções da auditoria multi-ferramenta (2026-12-14)
+
+- `name` canônico igual ao ID lowercase-hyphenated; H1 mantém o nome de exibição.
+- Ponteiros Claude regenerados; regras Cursor ressincronizadas; OpenCode confirmou os novos nomes.
+- `investigate`: Packet fresco retorna sem regravar; fallback relativo mantido; spec alinhada.
+- `plan`: gate de `change_risk` movido para depois da classificação; spec alinhada.
+- Specs de `how`, `why`, `teach-me`, `investigate`, `plan` e `implement` sincronizadas; `packet-contract` sem TBD aberto; auditoria de 2026-12-11 marcada como histórica.
+- Relatório em `design/multitool-audit.md`.
+- Pendente: teste real de gatilhos no Claude Code/Cursor, execução completa da `implement`, dry-run do `teach-me summary` e symlinks Unix.

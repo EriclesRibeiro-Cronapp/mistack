@@ -1,5 +1,5 @@
 ---
-name: Investigate
+name: mistack-investigate
 description: 'Investigate a problem, flow, feature, or dependency vulnerability to produce a decision-ready context packet for planning: current behavior, rationale, risks, conflicts, and open decisions. Use when the user asks to investigate or prepare a low-risk change. Not for a single flow trace (mistack-how), rationale only (mistack-why), a simple explanation (mistack-teach-me), or the plan itself.'
 ---
 
@@ -24,7 +24,7 @@ Produce a decision-ready Investigation Packet for a future planning step. Orches
 ## Procedure
 
 1. Normalize the subject and scope. Classify it as a flow, feature, bug, module, or dependency vulnerability.
-2. Check for an existing Packet. If fresh, reuse it and go to step 10. If `stale`, refresh. If none, create one.
+2. Check for an existing Packet. If fresh, reuse it and go to step 12. If `stale`, refresh. If none, create one.
 3. Record `target_branch`, its commit, and the working-tree state. If the working tree is on another branch or has uncommitted changes, do not modify it; use `git show` or `git archive` for the target branch and record the difference. Store the target branch in Packet frontmatter.
 4. If the subject is a dependency vulnerability, obtain the scanner report (OWASP/Snyk) and treat it as the authoritative list of CRITICAL/HIGH. Use NVD/OSV/CVE databases only for pre-analysis and fixed-version mapping; record false positives.
 5. Choose the mode and compute the global budget.
@@ -33,7 +33,7 @@ Produce a decision-ready Investigation Packet for a future planning step. Orches
 8. Synthesize the Packet: fill sections 1-9, including the evidence section 7; cross-check claims; record conflicts and gaps. Compress the sub-skill fragments to the Packet cap; do not concatenate them. Do not add plan steps.
 9. Build the executive summary using the exact Packet fields: **Problema**, **Achado principal**, **Risco dominante**, **Decisões pendentes**, and **Prontidão**. In `standard`/`deep`, load `mistack-teach-me` in `summary` mode (same loader fallback: read `../mistack-teach-me/SKILL.md`) and map its content into those fields; in `quick`, write them directly. Preserve confidence tags and anchors; do not add unverified claims.
 10. Compute the readiness verdict. If a blocker exists, ask one consolidated question.
-11. Write `.mistack/investigations/<slug>.md` using `references/packet-template.md`. Set `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` when applicable, and `scope`. `snapshot` belongs in `commit`, never in `status`.
+11. If the Packet is new or refreshed, write `.mistack/investigations/<slug>.md` using `references/packet-template.md`. Set `subject`, `target_branch`, `commit`, `date`, `mode`, `status`, `readiness`, `finding_severity` when applicable, and `scope`. `snapshot` belongs in `commit`, never in `status`.
 12. Return a short chat summary, the file path, and the verdict.
 
 If a sub-skill cannot be loaded by the harness, read its relative `SKILL.md`; if that file is missing, record the missing dependency and stop before inventing its output.
@@ -115,7 +115,7 @@ Non-blocking gaps go to "Pending decisions"; do not interrupt for them.
 ## Failure modes
 
 - Missing sub-skill: try the relative `SKILL.md`; if it is absent, record the dependency and stop.
-- Fresh Packet exists: reuse it; do not re-run the sub-skills.
+- Fresh Packet exists: reuse it and return it; do not re-run the sub-skills or rewrite the file.
 - Scanner report unavailable: set `ready-with-decisions`, list the missing report, and do not infer CRITICAL/HIGH from CVE databases alone.
 - Working tree on another branch or dirty: use `git show`/archive; do not switch or modify.
 - Quick requested for a high-risk change: recommend `standard` or `deep`; do not silently upgrade.

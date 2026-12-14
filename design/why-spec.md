@@ -1,15 +1,16 @@
 # Spec — `mistack-why`
 
-Status: proposta para revisão. O `SKILL.md` só será gerado após aprovação.
+Status: aprovada e implementada; descrição e frontmatter `name` sincronizados em 2026-12-14.
 
 ## Identidade
 
 - ID: `mistack-why`
+- Frontmatter `name`: `mistack-why`
 - Nome de exibição: `Why`
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Explain why code, architecture, or a design decision exists: context, constraints, trade-offs, alternatives, and history, with commit, test, and documentation evidence. Use when the user asks why something was designed this way, why a dependency or pattern is present, or what constraints a change must preserve. Do not use for how it works (`mistack-how`), simplified teaching (`mistack-teach-me`), or debugging a failure (`mistack-investigate`).
+> Explain why code, architecture, or a design decision exists: context, constraints, trade-offs, alternatives, and history, with commit, test, and doc evidence. Use for "why was this designed this way?" or "what constraints must a change preserve?". Not for how it works (mistack-how), teaching (mistack-teach-me), or debugging (mistack-investigate).
 
 ## Quando usar
 

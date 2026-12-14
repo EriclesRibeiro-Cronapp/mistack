@@ -1,9 +1,9 @@
 ---
-name: Implement
+name: mistack-implement
 description: 'Execute an explicitly approved implementation plan from .mistack/plans/. Verify the plan, Packet, target branch, and workspace; preserve local changes with an explicitly authorized stash when needed; implement only approved scope; run authorized local checks; and write an execution report. Never expand scope, stage, commit, push, deploy, or modify external systems without separate explicit authorization. Not for investigating, planning, explaining, or teaching.'
 ---
 
-# Implement - adapter
+# mistack-implement - adapter
 
 <!-- mistack-adapter: generated from skills/mistack-implement/SKILL.md; edit the canonical source -->
 
