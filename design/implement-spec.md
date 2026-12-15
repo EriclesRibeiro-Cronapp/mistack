@@ -11,7 +11,7 @@ Status: aprovada e implementada; política atualizada para stash + switch same-p
 - Gatilho: executar plano aprovado; não investiga, planeja, explica ou ensina.
 - Descrição (frontmatter):
 
-> Execute an explicitly approved implementation plan from .mistack/plans/. Verify the plan, Packet, target branch, and workspace; preserve local changes with an explicitly authorized stash when needed; implement only approved scope; run authorized local checks; and write an execution report. Never expand scope, stage, commit, push, deploy, or modify external systems without separate explicit authorization. Not for investigating, planning, explaining, or teaching.
+> Execute an approved implementation plan (modes: inherit quick, standard, or deep) from .mistack/plans/, preserving scope and local changes; no commit or push by default. Requires status: approved; do not investigate or plan.
 
 ## Propósito
 

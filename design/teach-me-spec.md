@@ -10,7 +10,7 @@ Status: aprovada e implementada; comentários como pistas, contrato `summary` e 
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Explain how a flow, module, or design works in a simplified, layered way for a developer who knows the language but is new to this codebase. Use when the user asks to be taught, wants a simple explanation, or asks for a mental model. Not for precise tracing (mistack-how), rationale (mistack-why), or planning (mistack-investigate).
+> Teach how a flow, module, or design works (modes: quick, standard (default), deep) in layers for a developer new to this codebase. Use for simple explanations or mental models. Not for precise tracing (mistack-how), rationale (mistack-why), or planning (mistack-investigate).
 
 ## Quando usar
 

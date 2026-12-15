@@ -10,7 +10,7 @@ Status: aprovada e implementada; `target_branch`, `change_risk` e `finding_sever
 - Idioma: instruções em inglês; saída em PT-BR.
 - Descrição (frontmatter):
 
-> Turn an Investigation Packet into an implementation plan. Use only when a Packet exists and the user asks to plan a change. Read the Packet, do not re-investigate, and produce a plan with changes, risks, tests, acceptance, rollback, and sequence. Not for investigation (mistack-investigate), flow tracing (mistack-how), rationale (mistack-why), teaching (mistack-teach-me), or direct implementation.
+> Plan an implementation from an Investigation Packet (modes: inherit quick, standard, or deep) with changes, risks, tests, acceptance, rollback, and sequence. Use only when a Packet exists; do not re-investigate or implement.
 
 ## Quando usar
 

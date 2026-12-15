@@ -124,6 +124,7 @@ Spec consolidada em `design/packet-contract.md`. Os TBDs serão resolvidos na sp
 | 93 | 2026-12-14 | Auditoria multi-ferramenta registrada e docs históricos alinhados | `design/multitool-audit.md`; correções P1/P2; backlog explícito | Aceita |
 | 94 | 2026-12-14 | README raiz adicionado | Instalação por ferramenta, catálogo, fluxo, estrutura, convenções e manutenção; texto conciso e sem linguagem promocional | Aceita |
 | 95 | 2026-12-15 | Instalador POSIX para WSL/Linux/macOS | `integrations/install.sh` com `claude`, `cursor`, `all`, `sync`, `--project`, `--claude-dir`, `--dry-run` e `--force`; paridade com `install.ps1` | Aceita |
+| 96 | 2026-12-15 | Descrições das skills encurtadas com modos no início | `quick`/`standard`/`deep` visíveis no início da `description`; total de 2.238 para 1.537 caracteres; adaptadores e specs sincronizados | Aceita |
 
 ## Fase 2 — `how` (concluída)
 
@@ -224,3 +225,10 @@ Spec aprovada em `design/investigate-spec.md`. `SKILL.md` e template do Packet g
 - Validação em WSL: symlinks Claude idempotentes, regras Cursor em diretório temporário, guarda contra destino na raiz do repositório e paridade de `sync` com `install.ps1`.
 - `README.md` e `integrations/README.md` atualizados com comandos Windows e WSL/Linux/macOS; clone fixo recomendado com `git pull`.
 - Pendente: instalador em macOS e teste real de gatilhos no Claude Code/Cursor.
+
+## Fase 17 — Descrições concisas com modos visíveis (2026-12-15)
+
+- Descrições das seis skills reescritas para iniciar por finalidade + modos (`quick`, `standard`, `deep`) e manter limites curtos.
+- Tamanho total das descrições: 2.238 → 1.537 caracteres; faixa por skill: 224–289 caracteres.
+- `.claude/skills`, `.cursor/rules`, specs e README sincronizados.
+- Validação: YAML, `name` = diretório, descrições em linha única, paridade de `sync` e testes do `install.sh`.

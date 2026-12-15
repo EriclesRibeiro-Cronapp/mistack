@@ -15,7 +15,7 @@ As instruções das skills são em inglês; os relatórios gerados usam portugu�
 | [`mistack-plan`](skills/mistack-plan/SKILL.md) | Transformar um Investigation Packet em plano de implementação. | `.mistack/plans/<slug>.md` |
 | [`mistack-implement`](skills/mistack-implement/SKILL.md) | Executar um plano aprovado, com gates de segurança. | `.mistack/implementations/<slug>.md` |
 
-O `mistack-investigate` aceita os modos `quick`, `standard` (padrão) e `deep`. O `mistack-plan` herda o modo do Packet; o `mistack-implement` herda o modo do plano.
+As skills standalone (`mistack-how`, `mistack-why`, `mistack-teach-me`) e o `mistack-investigate` aceitam `quick`, `standard` (padrão) e `deep`. O `mistack-plan` herda o modo do Packet; o `mistack-implement` herda o modo do plano.
 
 ## Fluxo
 
