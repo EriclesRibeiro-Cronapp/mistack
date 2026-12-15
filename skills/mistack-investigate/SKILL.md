@@ -53,7 +53,7 @@ If the subject is a dependency vulnerability, read `references/dependency-vulner
 
 | Mode | how (files/searches) | why (files/searches) | teach-me (files/searches) | External sources | Packet |
 |---|---|---:|---:|---:|---:|
-| `quick` | 8/6 | 5/6 | 0/0 | 2 | ~120 lines |
+| `quick` | 8/6 | 3/6 | 0/0 | 2 | ~120 lines |
 | `standard` | 20/15 | 8/15 | 3/4 | 5 | ~300 lines |
 | `deep` | 40/30 | 20/30 | 8/8 | 8 | ~500 lines |
 

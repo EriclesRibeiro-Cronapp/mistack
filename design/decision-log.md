@@ -125,6 +125,7 @@ Spec consolidada em `design/packet-contract.md`. Os TBDs serão resolvidos na sp
 | 94 | 2026-12-14 | README raiz adicionado | Instalação por ferramenta, catálogo, fluxo, estrutura, convenções e manutenção; texto conciso e sem linguagem promocional | Aceita |
 | 95 | 2026-12-15 | Instalador POSIX para WSL/Linux/macOS | `integrations/install.sh` com `claude`, `cursor`, `all`, `sync`, `--project`, `--claude-dir`, `--dry-run` e `--force`; paridade com `install.ps1` | Aceita |
 | 96 | 2026-12-15 | Descrições das skills encurtadas com modos no início | `quick`/`standard`/`deep` visíveis no início da `description`; total de 2.238 para 1.537 caracteres; adaptadores e specs sincronizados | Aceita |
+| 97 | 2026-12-15 | Orçamento `quick` da `why` na tabela da `investigate` corrigido | `5/6` era commits/buscas; o correto é `3/6` arquivos/buscas, alinhado à `mistack-why` | Aceita |
 
 ## Fase 2 — `how` (concluída)
 

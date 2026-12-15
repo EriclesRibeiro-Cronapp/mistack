@@ -114,7 +114,7 @@ Frontmatter: `status` indica completude do artefato; `readiness` indica o veredi
 
 | Modo | how (arquivos/buscas) | why (arquivos/buscas) | teach-me (arquivos/buscas) | Fontes externas | Packet |
 |---|---|---:|---:|---:|---:|
-| `quick` | 8/6 | 5/6 | 0/0 | 2 | ~120 linhas |
+| `quick` | 8/6 | 3/6 | 0/0 | 2 | ~120 linhas |
 | `standard` | 20/15 | 8/15 | 3/4 | 5 | ~300 linhas |
 | `deep` | 40/30 | 20/30 | 8/8 | 8 | ~500 linhas |
 
