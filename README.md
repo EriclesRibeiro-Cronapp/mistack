@@ -86,7 +86,6 @@ skills/              fonte canônica; edite somente aqui
 .claude/skills/      ponteiros relativos para Claude Code
 .cursor/rules/       ponteiros relativos para Cursor
 integrations/        instalador e instruções de integração
-design/              specs, contrato do Packet, decisões e auditorias
 opencode.json        descoberta do OpenCode
 ```
 
@@ -122,6 +121,3 @@ O sincronizador lê o frontmatter canônico, preserva os caminhos relativos e gr
 ## Documentação
 
 - [Integrações e instalador](integrations/README.md)
-- [Auditoria multi-ferramenta](design/multitool-audit.md)
-- [Contrato do Investigation Packet](design/packet-contract.md)
-- [Registro de decisões](design/decision-log.md)
