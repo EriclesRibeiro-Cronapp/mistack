@@ -27,9 +27,11 @@ O `mistack-investigate` aceita os modos `quick`, `standard` (padrão) e `deep`. 
 
 ## Instalação
 
-Requisitos: Git para clonar o repositório e PowerShell 5.1+ no Windows ou PowerShell 7 em Linux/macOS para executar o instalador. As skills são arquivos Markdown e não têm dependências de runtime.
+Mantenha um único clone do mistack em um caminho fixo, por exemplo `~/tools/mistack` no WSL/Linux ou `C:\tools\mistack` no Windows, e atualize com `git pull`. Os adaptadores apontam para esse clone; não é necessário copiá-lo para cada projeto. Se o clone mudar de caminho, remova os links antigos em `~/.claude/skills/mistack-*` e execute o instalador novamente.
 
-Os exemplos usam Windows PowerShell 5.1 (`powershell`). Em PowerShell 7, Linux ou macOS, use `pwsh`. Execute os comandos a partir da raiz do repositório.
+Requisitos: Git para clonar o repositório. No Windows, PowerShell 5.1+ para `integrations/install.ps1`; em WSL, Linux ou macOS, Bash para `integrations/install.sh`. As skills são arquivos Markdown e não têm dependências de runtime.
+
+Os exemplos mostram Windows (`powershell`/`install.ps1`) e WSL/Linux/macOS (`./integrations/install.sh`) quando os comandos diferem. Execute a partir da raiz do repositório. Os comandos equivalentes também estão em [Integrações e instalador](integrations/README.md).
 
 ### OpenCode
 
@@ -48,7 +50,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Ta
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target claude
 ```
 
-No Windows o instalador cria junctions; em Linux/macOS, symlinks. Ele não remove diretórios reais existentes.
+No Windows o instalador cria junctions; em WSL/Linux/macOS, symlinks. Ele não remove diretórios reais existentes.
+
+Em WSL/Linux/macOS:
+
+```bash
+./integrations/install.sh claude --dry-run
+./integrations/install.sh claude
+```
 
 ### Cursor
 
@@ -61,7 +70,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Ta
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target cursor -ProjectPath C:\caminho\do\projeto
 ```
 
-As regras geradas apontam para o caminho absoluto desta biblioteca. Use `-Force` para substituir arquivos existentes. O instalador recusa usar a raiz deste repositório como destino Cursor; para este repositório, use os ponteiros versionados.
+As regras geradas apontam para o caminho absoluto desta biblioteca. Use `-Force` (Windows) ou `--force` (WSL/Linux/macOS) para substituir arquivos existentes. O instalador recusa usar a raiz deste repositório como destino Cursor; para este repositório, use os ponteiros versionados.
+
+Em WSL/Linux/macOS:
+
+```bash
+./integrations/install.sh cursor --project /caminho/do/projeto --dry-run
+./integrations/install.sh cursor --project /caminho/do/projeto
+```
 
 ## Estrutura
 
@@ -92,6 +108,13 @@ Após alterar `name` ou `description` em uma skill, sincronize os ponteiros:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -SyncPointers -DryRun
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -SyncPointers
+```
+
+Em WSL/Linux/macOS:
+
+```bash
+./integrations/install.sh sync --dry-run
+./integrations/install.sh sync
 ```
 
 O sincronizador lê o frontmatter canônico, preserva os caminhos relativos e grava UTF-8 sem BOM.
