@@ -64,6 +64,13 @@ scope: <paths or areas>
 - `<comando>` — ...
 - Comentários aparecem apenas como `[H]`/`[I]`, com a âncora de corroboração quando promovidos.
 
+**Repro** (somente para subject bug/symptom em `standard`/`deep`; remova se não se aplica)
+- Veredito: `<reproduced|not-reproduced|environment-blocked>`
+- Comando: `<comando>` — exit code `<n>`; tentativas `<n>/<n>` (se intermitente)
+- Saída mínima: `<trecho>`
+- Ambiente: `<git archive|worktree|snapshot>` em `<commit>`
+- Motivo (se bloqueado): `<toolchain ausente|acesso externo necessário|timeout|orçamento esgotado|...>`
+
 ## 8. Implicações para a mudança (não é o plano)
 
 - ...
