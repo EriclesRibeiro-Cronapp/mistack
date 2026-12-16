@@ -46,6 +46,10 @@ commit_created: false
 
 ## 5. Testes e comandos
 
+**Estratégia executada:** `<create|extend|existing-only|no-automated-test>`; abordagem `<test-first|after-fix|n/a>` (por mudança; referencie a seção 6 do plano se necessário)
+**Testes criados/estendidos:** ...
+**Justificativa/evidência alternativa (se `no-automated-test`):** ...
+
 | Comando | Resultado | Obrigatório/opcional | Observação |
 |---|---|---|---|
 | ... | ... | ... | ... |

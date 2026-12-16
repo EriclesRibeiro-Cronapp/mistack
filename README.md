@@ -21,8 +21,8 @@ As skills standalone (`mistack-how`, `mistack-why`, `mistack-teach-me`) e o `mis
 
 - Para perguntas isoladas, use `mistack-how`, `mistack-why` ou `mistack-teach-me`.
 - Para uma mudança, o fluxo completo é: `mistack-investigate` → Packet → `mistack-plan` → plano aprovado → `mistack-implement`.
-- `mistack-plan` exige um Packet existente e não reinvestiga.
-- `mistack-implement` exige plano com `status: approved`, preserva alterações locais com stash autorizado e não faz commit ou push por padrão.
+- `mistack-plan` exige um Packet existente e não reinvestiga; ele define a estratégia de verificação por mudança (criar/estender teste com `test-first` opcional, usar existentes ou dispensar teste automatizado com justificativa e evidência alternativa).
+- `mistack-implement` exige plano com `status: approved`, executa a estratégia de teste aprovada seguindo `skills/mistack-implement/references/testing-playbook.md`, preserva alterações locais com stash autorizado e não faz commit ou push por padrão.
 - Em `mistack-investigate`, subjects `bug`/`symptom` em `standard`/`deep` executam o playbook interno de repro (`skills/mistack-investigate/references/bug-reproduction.md`) em cópia temporária isolada para verificar se o bug existe; `quick` registra a verificação dinâmica como fora do orçamento.
 - Artefatos em `.mistack/` são locais e ignorados pelo Git.
 

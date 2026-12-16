@@ -46,12 +46,16 @@ Before editing:
 2. Read the approved sequence, decisions, risks, tests, and rollback.
 3. Execute one reversible plan step at a time. Stay within scope; Packet pending decisions are not permission to change the plan.
 4. At each risk checkpoint, inspect the diff and verify pre-existing work and out-of-scope files are untouched.
-5. Run planned local tests/builds and record exact commands/results. Ask before external, destructive, or costly tests.
-6. On failure, conflict, false premise, red test, or scope expansion: stop, do only targeted diagnosis, record the partial diff, and ask what to do. Do not improvise a fix or rollback.
+5. Follow the approved test strategy using `references/testing-playbook.md` (relative to this skill); run planned local tests/builds and record exact commands/results. Ask before external, destructive, or costly tests.
+6. On failure, conflict, false premise, or scope expansion—including an unexpected red test or a planned test that still fails after the change—stop, do only targeted diagnosis, record the partial diff, and ask what to do. Do not improvise a fix or rollback.
 7. A failed test may be accepted only if the approved plan explicitly labels it optional; record the failure and residual risk. A required failing test blocks `completed`.
 8. Run final approved checks and review the complete diff.
 9. Write `.mistack/implementations/<slug>.md` using `references/implementation-report-template.md`. Keep the approved plan unchanged. Do not create commits/push.
 10. Return status, changed files, tests, blockers/open decisions, report path, target branch, and stash ref if one was created.
+
+## Testing playbook
+
+When the approved plan defines a test strategy in section 6, read `references/testing-playbook.md` relative to this skill and follow it. The plan is the authority for strategy, approach, and required/optional status; do not create, skip, or reclassify tests without a plan update. If the plan has no explicit strategy, stop and request a plan update.
 
 ## Budget
 
@@ -63,7 +67,7 @@ Inherit the plan's mode. Do not re-investigate or repeat `how`/`why`/CVE researc
 | `standard` | up to 3 | up to 2 | ~200 lines |
 | `deep` | up to 5 | up to 3 | ~300 lines |
 
-Reading files that the plan explicitly changes and running its tests are implementation work, not re-investigation. Other exploration counts against the budget and may require a pause.
+Reading files that the plan explicitly changes, creating/extending planned tests, and running its tests are implementation work, not re-investigation. Other exploration counts against the budget and may require a pause.
 
 ## Quality gate
 
@@ -72,7 +76,7 @@ Mark `completed` only if:
 1. Plan and Packet passed preflight and the target branch was respected.
 2. All approved steps were completed without scope expansion.
 3. The final diff contains only planned changes and preserves pre-existing work.
-4. Required planned tests passed; commands and results are recorded.
+4. The approved test strategy was executed: planned tests were created/extended/reused as approved, required planned tests passed, commands and results are recorded, and any `no-automated-test` decision records its justification, alternative evidence, and residual risk; no planned test was skipped or reclassified without a plan update.
 5. No external/destructive action occurred without authorization.
 6. No commit/push occurred without separate authorization.
 7. Packet confidence tags and decision status were preserved; comments were not promoted to facts.
@@ -102,10 +106,13 @@ For an interrupted/unknown command result, mark `partial`, record command/output
 - Out-of-scope change needed: stop and request plan update/approval.
 - Commit/stage/push requested: require distinct explicit authorization; do not infer it from plan approval.
 - Comment treated as fact: keep `[H]`/`[I]` unless independent corroboration is cited.
+- Test strategy missing or ambiguous in the plan, or planned test cannot be created/run: request a plan update or treat as a plan premise failure; stop and ask; do not invent, skip, or reclassify tests.
+- No automated test approved (`no-automated-test`): execute only the approved alternative evidence and record justification/residual risk; do not fabricate automated coverage.
 
 ## Boundaries
 
 - Do not investigate, trace, teach, or create a plan.
 - Do not implement outside the approved plan.
 - Do not alter the plan or mark it approved; it must already be approved.
+- Do not change the plan's test strategy, approach, or required/optional status; do not create, modify, or skip tests outside the approved plan.
 - Do not commit, stage, push, deploy, pop/drop the saved stash, or clean up without separate authorization.

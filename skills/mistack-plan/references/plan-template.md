@@ -43,7 +43,13 @@ Fatos e restrições que mudam a decisão. Citar a seção/âncora do Packet; n�
 
 ## 6. Testes e verificação
 
-...
+| Mudança | Estratégia | Abordagem | Teste | Evidência/justificativa |
+|---|---|---|---|---|
+| ... | ... | ... | ... | ... |
+
+Valores: Estratégia `create`/`extend`/`existing-only`/`no-automated-test`; Abordagem `test-first`/`after-fix`/`n/a` (aplica-se a `create`/`extend`); Teste `required`/`optional`/`n/a`.
+
+Em `no-automated-test`, use `n/a` em abordagem e teste, justifique e registre a evidência alternativa de aceite (comando, passos manuais ou inspeção de artefato). Em `existing-only`, use `n/a` na abordagem.
 
 ## 7. Evidência de aceite e gate independente
 
