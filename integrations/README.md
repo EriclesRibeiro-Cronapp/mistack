@@ -87,6 +87,30 @@ Em WSL/Linux/macOS:
 
 Os scripts leem `name` e `description` do canônico, preservam os caminhos relativos e gravam UTF-8 sem BOM. Os ponteiros gerados contêm um marcador `mistack-adapter`; sem `-Force`/`--force`, arquivos existentes sem esse marcador não são sobrescritos.
 
+## Validação
+
+`integrations/validate.ps1` (Windows) e `integrations/validate.sh` (WSL/Linux/macOS) verificam os invariantes do repositório sem alterar arquivos:
+
+- frontmatter canônico (`SKILL.md` presente, `name` igual ao diretório e `description` entre aspas simples);
+- existência e conteúdo dos ponteiros em `.claude/skills/` e `.cursor/rules/` (marcador, metadados e link para o `SKILL.md` canônico), sem entradas órfãs;
+- referências relativas (`references/*.md`, `../mistack-*/SKILL.md`) e links Markdown do `README.md`, `integrations/README.md` e arquivos das skills;
+- tabela de skills do `README.md` cobrindo exatamente as skills existentes;
+- avisos de formatação: BOM, trailing whitespace, newline final e cercas de código desbalanceadas.
+
+No Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/validate.ps1
+```
+
+Em WSL/Linux/macOS:
+
+```bash
+./integrations/validate.sh
+```
+
+O script não modifica o repositório: sai com código 1 quando há erros e 0 caso contrário. Avisos de formatação são informados sem falhar a validação.
+
 ## O que é duplicado
 
 Nada de conteúdo. A duplicação inevitável é apenas o par `name`/`description` exigido pelo frontmatter de cada ferramenta. O corpo de cada adaptador é uma linha de ponteiro para o `SKILL.md` canônico.
@@ -106,6 +130,7 @@ Assim o fluxo funciona em ferramentas com ou sem skill tool.
 No Windows:
 
 ```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/validate.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -SyncPointers -DryRun
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target claude -DryRun
 powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Target cursor -ProjectPath $env:TEMP -DryRun
@@ -114,6 +139,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File integrations/install.ps1 -Ta
 Em WSL/Linux/macOS:
 
 ```bash
+./integrations/validate.sh
 ./integrations/install.sh sync --dry-run
 ./integrations/install.sh claude --dry-run
 ./integrations/install.sh cursor --project /tmp --dry-run

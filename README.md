@@ -86,7 +86,7 @@ Em WSL/Linux/macOS:
 skills/              fonte canônica; edite somente aqui
 .claude/skills/      ponteiros relativos para Claude Code
 .cursor/rules/       ponteiros relativos para Cursor
-integrations/        instalador e instruções de integração
+integrations/        instalador, validador e instruções de integração
 opencode.json        descoberta do OpenCode
 ```
 
@@ -118,6 +118,20 @@ Em WSL/Linux/macOS:
 ```
 
 O sincronizador lê o frontmatter canônico, preserva os caminhos relativos e grava UTF-8 sem BOM.
+
+Antes do commit, valide os invariantes do repositório (frontmatter, ponteiros, referências/links, tabela do README e avisos de formatação):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File integrations/validate.ps1
+```
+
+Em WSL/Linux/macOS:
+
+```bash
+./integrations/validate.sh
+```
+
+O validador não altera arquivos: sai com código 1 se houver erros e 0 caso contrário; avisos de formatação não bloqueiam.
 
 ## Documentação
 
